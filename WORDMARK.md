@@ -64,7 +64,7 @@ the cohering rule, chroma runs to the sRGB gamut edge per hue.
 |---|---|---|---|
 | Code198x | `#a93800` | Debug198x | `#b9003c` |
 | Emu198x | `#0066af` | Isa198x | `#00717b` |
-| Asm198x | `#007742` | Forge198x | `#a4009e` |
+| Asm198x | `#007742` | | |
 | Cat198x | `#8000e0` | Play198x | `#5b6c00` |
 | Build198x | `#865900` | Format198x | `#007465` |
 | | | Studio198x | `#482aff` |
