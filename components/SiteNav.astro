@@ -107,7 +107,9 @@ const shown = version ? (/^\d/.test(version) ? `v${version}` : version) : null;
 
   /* On the masthead the band supplies the ground and the tokens; the nav only
      drops its own rule and takes a focus ring that shows on black. */
-  .h-nav-masthead { padding-block: 1.4rem; }
+  /* The top padding clears the masthead's dither row, so the wordmark sits
+     level between the row and the bar. */
+  .h-nav-masthead { padding-block: calc(1.4rem + var(--h-masthead-dither)) 1.4rem; }
   .h-nav-masthead .h-nav-link:hover { color: var(--h-ink); }
   .h-nav-masthead .h-nav-link:focus-visible { outline-color: var(--h-edge); }
 

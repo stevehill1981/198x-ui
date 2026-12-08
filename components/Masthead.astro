@@ -47,7 +47,14 @@ const { as: Tag = 'header', class: className, ...rest } = Astro.props;
     --h-wash: rgb(255 255 255 / 0.06);
     --h-wash-2: rgb(255 255 255 / 0.12);
 
+    /* The dither row is drawn over the top of the band, so the band's contents
+       start below it. Without this they sit centred in the whole band and look
+       low-slung: the row takes its height from the space above them. A
+       component that sets its own padding here adds this to its top. */
+    --h-masthead-dither: 8px;
+
     position: relative;
+    padding-top: var(--h-masthead-dither);
     color: var(--h-mast-ink);
     border-top: 12px solid var(--h-edge);
     border-bottom: 4px solid var(--h-masthead-bar);
@@ -70,7 +77,7 @@ const { as: Tag = 'header', class: className, ...rest } = Astro.props;
     content: "";
     position: absolute;
     inset: 0 0 auto 0;
-    height: 8px;
+    height: var(--h-masthead-dither);
     pointer-events: none;
     background: conic-gradient(var(--h-edge) 25%, transparent 0 50%, var(--h-edge) 0 75%, transparent 0) 0 0 / 4px 4px;
   }
