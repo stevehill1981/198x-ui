@@ -1,0 +1,54 @@
+---
+/**
+ * Monogram for every project, in each tone and at the sizes it is used.
+ */
+import Monogram from '../../components/Monogram.astro';
+import Specimen from '../Specimen.astro';
+
+const projects = [
+  'code', 'emu', 'asm', 'isa', 'cat', 'build',
+  'format', 'debug', 'play', 'studio', 'family',
+] as const;
+---
+
+<Specimen
+  title="One per project, and the family's"
+  code={`<Monogram project="asm" size={48} />`}
+  note="The initial in the project's display colour on a rounded square (§1). CA and FM tell Cat and Format from the single-letter tiles; the family's own tile is 8x."
+>
+  {projects.map((p) => <Monogram project={p} size={48} />)}
+</Specimen>
+
+<Specimen
+  title="With a label"
+  code={`<Monogram project="emu" size={24} label="" /> Emu198x`}
+  note="In navigation a tile keeps its name beside it (§1). An empty label hides the tile from assistive technology, because the name is already there. Two-letter tiles under 32px need allowSmall, which is a promise that a label sits beside them."
+>
+  {projects.filter((p) => p !== 'family').map((p) => (
+    <span style="display: inline-flex; align-items: center; gap: 8px; font: 600 16px var(--h-font-ui);">
+      <Monogram project={p} size={24} label="" allowSmall /> {p[0].toUpperCase() + p.slice(1)}198x
+    </span>
+  ))}
+</Specimen>
+
+<Specimen
+  title="One colour"
+  code={`<Monogram project="play" tone="black" />`}
+  note="Black and white variants keep the lettering where the project colour would not carry (§2)."
+  block
+>
+  <div style="display: flex; flex-wrap: wrap; gap: 12px; padding: 16px;">
+    {projects.map((p) => <Monogram project={p} tone="black" size={40} />)}
+  </div>
+  <div style="display: flex; flex-wrap: wrap; gap: 12px; padding: 16px; background: var(--h-mast);">
+    {projects.map((p) => <Monogram project={p} tone="white" size={40} />)}
+  </div>
+</Specimen>
+
+<Specimen
+  title="Sizes"
+  code={`<Monogram project="code" size={64} />`}
+  note="16 to 96px. Single-letter tiles hold at 16px; two-letter tiles are for 32px and up."
+>
+  {[16, 24, 32, 48, 64, 96].map((size) => <Monogram project="code" size={size} />)}
+</Specimen>

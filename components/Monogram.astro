@@ -1,0 +1,57 @@
+---
+/**
+ * A project's initial tile: its monogram in a rounded square.
+ *
+ * Governed by 198x/decisions/family-visual-identity.md §1: the tiles are part
+ * of the selected identity, for icons, avatars and anywhere a wordmark will not
+ * fit. Monograms are C, E, A, I, CA, B, FM, D, P and S; CA and FM tell Cat from
+ * Code and Format from the rest. `family` is the family's own tile, `8x`.
+ *
+ * - The artwork is the suite's (marks/, built by marks/make.py), unaltered.
+ * - A tile is an object, so it is rounded (§7); the corner is in the artwork.
+ * - Keep a label beside a tile in navigation. Two-letter tiles have a
+ *   recommended minimum of 32px; below that the build fails for them unless
+ *   `allowSmall` says the caller has a label next to it.
+ * - Colour is the default. `black` and `white` are the one-colour variants,
+ *   for a surface where the project colour would not carry.
+ */
+type Project =
+  | 'code' | 'emu' | 'asm' | 'cat' | 'build' | 'debug'
+  | 'isa' | 'play' | 'format' | 'studio' | 'family';
+
+interface Props {
+  project: Project;
+  /** Edge length in CSS pixels. */
+  size?: number;
+  tone?: 'colour' | 'black' | 'white';
+  /** Accessible name. Empty string hides the tile from assistive tech, for
+   *  when the project's name is written beside it. */
+  label?: string;
+  /** Permit a two-letter tile under 32px. Only with a visible label beside it. */
+  allowSmall?: boolean;
+}
+
+const NAMES: Record<Project, string> = {
+  code: "Code Like It's 198x", emu: 'Emu198x', asm: 'Asm198x', cat: 'Cat198x',
+  build: 'Build198x', debug: 'Debug198x', isa: 'Isa198x', play: 'Play198x',
+  format: 'Format198x', studio: 'Studio198x', family: '198x',
+};
+const TWO_LETTER: Project[] = ['cat', 'format', 'family'];
+
+const { project, size = 32, tone = 'colour', label = NAMES[project], allowSmall = false } = Astro.props;
+if (TWO_LETTER.includes(project) && size < 32 && !allowSmall) {
+  throw new Error(`Monogram: the ${project} tile has two letters and is set at ${size}px; the record recommends 32px or more (§1). Pass allowSmall only with a visible label beside it.`);
+}
+
+const files = import.meta.glob<string>('../marks/*-icon-*.svg', { eager: true, query: '?url', import: 'default' });
+const src = files[`../marks/${project}-icon-${tone}.svg`];
+if (!src) throw new Error(`Monogram: no artwork marks/${project}-icon-${tone}.svg. Run marks/make.py.`);
+---
+
+<img class="h-monogram" src={src} alt={label} aria-hidden={label === '' ? 'true' : undefined} width={size} height={size} />
+
+<style>
+@layer kit-components {
+  .h-monogram { display: inline-block; flex: none; vertical-align: middle; }
+}
+</style>

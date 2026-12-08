@@ -9,7 +9,9 @@ a highlight across the upper 46% of the letters at 42% white, clipped by the
 letters' own outlines. The gloss is drawn inside the artwork, never laid over
 it in CSS: an overlay sat out of line with the letters in Safari.
 
-Code also gets its full "Code Like It's 198x" lockup. index.json records each
+Each project's initial tile (its monogram in a rounded square, record §1) is
+copied in colour, black and white, as are the family's `x` favicon and `8x`
+tile. Code also gets its full "Code Like It's 198x" lockup. index.json records each
 file's size so Wordmark.astro can reserve its box. Standard library only.
 """
 import json, pathlib, re, shutil, sys
@@ -56,8 +58,12 @@ def main() -> None:
         shutil.copyfile(src / light, out / f"{key}-light.svg")
         w, h = size(on_black)
         index[key] = {"width": round(w, 2), "height": round(h, 2)}
+    icons = [f"{p}-icon-{v}.svg" for p in PROJECTS for v in ("colour", "black", "white")]
+    icons += [f"family-{k}-{v}.svg" for k in ("icon", "favicon") for v in ("colour", "black", "white")]
+    for name in icons:
+        shutil.copyfile(src / name, out / name)
     (out / "index.json").write_text(json.dumps(index, indent=2) + "\n")
-    print(f"{len(jobs) * 3} wordmarks written to {out}")
+    print(f"{len(jobs) * 3} wordmarks and {len(icons)} tiles written to {out}")
 
 
 if __name__ == "__main__":

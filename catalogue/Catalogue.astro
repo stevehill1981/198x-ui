@@ -31,6 +31,7 @@ import { code198xSamples, type CatalogueSamples } from './samples';
 import PlateEntry from './entries/Plate.astro';
 import WordmarkEntry from './entries/Wordmark.astro';
 import MastheadEntry from './entries/Masthead.astro';
+import MonogramEntry from './entries/Monogram.astro';
 import SiteNavEntry from './entries/SiteNav.astro';
 import FamilyStripEntry from './entries/FamilyStrip.astro';
 import ScreenEntry from './entries/Screen.astro';
@@ -61,6 +62,7 @@ const root = base.replace(/\/$/, '');
 const components: Record<string, any> = {
   wordmark: WordmarkEntry,
   masthead: MastheadEntry,
+  monogram: MonogramEntry,
   plate: PlateEntry,
   'site-nav': SiteNavEntry,
   'family-strip': FamilyStripEntry,
