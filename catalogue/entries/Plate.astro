@@ -9,14 +9,14 @@ import Specimen from '../Specimen.astro';
 
 const projects = [
   'code', 'emu', 'asm', 'cat', 'build', 'debug',
-  'isa', 'forge', 'play', 'format', 'studio',
+  'isa', 'play', 'format', 'studio',
 ] as const;
 ---
 
 <Specimen
   title="Filled, one per project"
   code={`<Plate prefix="asm" project="asm" />`}
-  note="The prefix cell carries the project colour and the 198x cell never varies. The frame is house brown in light and paper in dark for all eleven, which is what makes fills of different strength read as one set (§1, §2). Unlinked plates take role=img so the name reaches the accessibility tree."
+  note="The prefix cell carries the project colour and the 198x cell never varies. The frame is house brown in light and paper in dark for all ten, which is what makes fills of different strength read as one set (§1, §2). Unlinked plates take role=img so the name reaches the accessibility tree."
 >
   {projects.map((p) => <Plate prefix={p} project={p} />)}
 </Specimen>

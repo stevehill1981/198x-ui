@@ -19,7 +19,7 @@ does.
 Set in **JetBrains Mono, weight 700**. The monospace is load-bearing rather
 than stylistic: it puts every cell on the same rhythm, so a three-character
 prefix and a five-character one differ in width without looking inconsistent.
-A proportional face makes eleven plates look like eleven unrelated marks.
+A proportional face makes ten plates look like ten unrelated marks.
 
 Load-bearing in a literal sense too: the plate geometry is computed from the
 face's 600-unit advance, and the divider is placed at a fixed offset. That is
@@ -28,7 +28,7 @@ a substituted mono has a different advance, and the divider does not move to
 meet it.
 
 **The frame is constant.** House brown `#3a2c1f` on light, paper `#efe7d6` on
-dark — never the project colour. It is what makes eleven fills of differing
+dark — never the project colour. It is what makes ten fills of differing
 strength read as one set, and it does more work than the fill does.
 
 ## Geometry
@@ -51,7 +51,7 @@ uppercase and the suffix is digits, so nothing descends. A text baseline leaves
 `0.125em`, which is 6px on a 48px plate. Centring the cap band puts `0.475em`
 on both sides.
 
-Centred on cap height rather than on each name's own ink, so all eleven sit on
+Centred on cap height rather than on each name's own ink, so all ten sit on
 one baseline: `Q`'s tail or a round glyph's overshoot must not shift a plate
 relative to its siblings.
 
@@ -59,15 +59,16 @@ relative to its siblings.
 
 The fill is the project's, at `oklch(0.50 <chroma> <hue>)` — equal lightness is
 the cohering rule, chroma runs to the sRGB gamut edge per hue.
+Code198x is the one exception: its fill is its wordmark red, at lightness 0.52
+(record §2).
 
 | Project | Fill | Project | Fill |
 |---|---|---|---|
-| Code198x | `#a93800` | Debug198x | `#b9003c` |
+| Code198x | `#b92c23` | Debug198x | `#b9003c` |
 | Emu198x | `#0066af` | Isa198x | `#00717b` |
-| Asm198x | `#007742` | Forge198x | `#a4009e` |
-| Cat198x | `#8000e0` | Play198x | `#5b6c00` |
-| Build198x | `#865900` | Format198x | `#007465` |
-| | | Studio198x | `#482aff` |
+| Asm198x | `#007742` | Play198x | `#5b6c00` |
+| Cat198x | `#8000e0` | Format198x | `#007465` |
+| Build198x | `#865900` | Studio198x | `#482aff` |
 
 Prefix text is `#faf8f2` on the fill, where it measures 5.3–6.6:1. The `198x`
 cell is `#fdfcf7` with `#3a2c1f` text on light, `#242019` with `#efe7d6` on
@@ -78,7 +79,7 @@ rgba(58,44,31,0.10)`. On a dark ground a drop shadow reads as dirt, not lift.
 
 ## Ready-made assets
 
-`wordmarks/` carries all eleven, light and dark, as SVG and PNG:
+`wordmarks/` carries all ten, light and dark, as SVG and PNG:
 
 ```
 wordmarks/asm198x-light.svg   wordmarks/asm198x-light.png

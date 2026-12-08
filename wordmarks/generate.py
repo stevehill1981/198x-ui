@@ -35,9 +35,9 @@ import json
 import pathlib
 
 PROJECTS = {
-    "code": "#a93800", "emu": "#0066af", "asm": "#007742",
+    "code": "#b92c23", "emu": "#0066af", "asm": "#007742",
     "cat": "#8000e0", "build": "#865900", "debug": "#b9003c",
-    "isa": "#00717b", "forge": "#a4009e", "play": "#5b6c00",
+    "isa": "#00717b", "play": "#5b6c00",
     "format": "#007465", "studio": "#482aff",
 }
 

@@ -82,7 +82,7 @@
    * cohering rule; chroma runs to the sRGB gamut edge per hue. They fill the
    * plate cell (§2) and are the spot ink on a project's own pages (§3). White cell ink measures 5.3–6.6:1 on them.
    * 0.50 is the ceiling: from 0.55 to 0.70 neither paper nor brown ink clears
-   * 4.5:1 on the worst of the eleven.
+   * 4.5:1 on the worst of them.
    * Code is the one exception: its page ink is its wordmark's light-background
    * red, oklch(0.52 0.179 29), so the header mark and the page share one red. */
   --h-project-code:  #b92c23;
@@ -92,7 +92,6 @@
   --h-project-build: #865900;
   --h-project-debug: #b9003c;
   --h-project-isa:   #00717b;
-  --h-project-forge: #a4009e;
   --h-project-play:  #5b6c00;
   --h-project-format: #007465;
   --h-project-studio: #482aff;
@@ -160,7 +159,6 @@
 :root[data-project="build"] { --h-spot: var(--h-project-build); --h-spot-ink: var(--h-project-build); }
 :root[data-project="debug"] { --h-spot: var(--h-project-debug); --h-spot-ink: var(--h-project-debug); }
 :root[data-project="isa"]   { --h-spot: var(--h-project-isa); --h-spot-ink: var(--h-project-isa); }
-:root[data-project="forge"] { --h-spot: var(--h-project-forge); --h-spot-ink: var(--h-project-forge); }
 :root[data-project="play"]  { --h-spot: var(--h-project-play); --h-spot-ink: var(--h-project-play); }
 :root[data-project="format"] { --h-spot: var(--h-project-format); --h-spot-ink: var(--h-project-format); }
 :root[data-project="studio"]  { --h-spot: var(--h-project-studio); --h-spot-ink: var(--h-project-studio); }

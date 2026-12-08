@@ -12,7 +12,6 @@
   { "fg": "--h-project-build",  "bg": "--h-page", "min": 4.5, "note": "Build198x spot ink" },
   { "fg": "--h-project-debug",  "bg": "--h-page", "min": 4.5, "note": "Debug198x spot ink" },
   { "fg": "--h-project-isa",    "bg": "--h-page", "min": 4.5, "note": "Isa198x spot ink" },
-  { "fg": "--h-project-forge",  "bg": "--h-page", "min": 4.5, "note": "Forge198x spot ink" },
   { "fg": "--h-project-play",   "bg": "--h-page", "min": 4.5, "note": "Play198x spot ink" },
   { "fg": "--h-project-format", "bg": "--h-page", "min": 4.5, "note": "Format198x spot ink" },
   { "fg": "--h-project-studio", "bg": "--h-page", "min": 4.5, "note": "Studio198x spot ink" },
