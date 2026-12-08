@@ -82,8 +82,10 @@
    * cohering rule; chroma runs to the sRGB gamut edge per hue. They fill the
    * plate cell (§2) and are the spot ink on a project's own pages (§3). White cell ink measures 5.3–6.6:1 on them.
    * 0.50 is the ceiling: from 0.55 to 0.70 neither paper nor brown ink clears
-   * 4.5:1 on the worst of the eleven. */
-  --h-project-code:  #a93800;
+   * 4.5:1 on the worst of the eleven.
+   * Code is the one exception: its page ink is its wordmark's light-background
+   * red, oklch(0.52 0.179 29), so the header mark and the page share one red. */
+  --h-project-code:  #b92c23;
   --h-project-emu:   #0066af;
   --h-project-asm:   #007742;
   --h-project-cat:   #8000e0;
