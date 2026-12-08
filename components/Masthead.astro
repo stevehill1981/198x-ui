@@ -55,7 +55,7 @@ const { as: Tag = 'header', class: className, ...rest } = Astro.props;
 
   /* The surface: ink and the cell grid. A bar that joins the masthead as one
      band, such as a site's breadcrumb bar, takes the class to wear the same
-     surface (§7). Fixed attachment keeps the grid continuous across the join. */
+     surface (§7). */
   .h-masthead,
   :global(.h-masthead-surface) {
     background-color: var(--h-mast);
@@ -63,7 +63,6 @@ const { as: Tag = 'header', class: className, ...rest } = Astro.props;
       linear-gradient(rgb(255 255 255 / 0.055) 1px, transparent 1px),
       linear-gradient(to right, rgb(255 255 255 / 0.055) 1px, transparent 1px);
     background-size: 8px 8px;
-    background-attachment: fixed;
   }
 
   /* The dither row: one cell of checkerboard under the yellow edge. */
