@@ -12,14 +12,14 @@
 
 :root {
   /* Paper and ink (§4). */
-  --h-page:      #f6f4ee;   /* ground */
-  --h-ground:    #fcfbf8;   /* panel: cards, sidebars */
-  --h-ink:       #1b1a17;   /* headings, strong text, 15.82:1 */
-  --h-ink-body:  #4a463e;   /* body text, 8.54:1 */
-  --h-ink-muted: #6b6559;   /* captions and secondary text, 5.26:1 */
-  --h-ink-faint: #a29b8c;   /* DECORATIVE ONLY: rules and ornament, never text */
-  --h-line:      #d9d4c7;   /* the hair: rules and grid lines, never text */
-  --h-line-soft: #e6e2d8;
+  --h-page:      #ffffff;   /* ground */
+  --h-ground:    #f6f6f4;   /* panel: cards, sidebars */
+  --h-ink:       #161616;   /* headings, strong text, 18.10:1 */
+  --h-ink-body:  #3d3d3d;   /* body text, 10.86:1; 10.04:1 on the panel */
+  --h-ink-muted: #666666;   /* captions and secondary text, 5.74:1; 5.31:1 on the panel */
+  --h-ink-faint: #a3a3a3;   /* DECORATIVE ONLY: rules and ornament, never text */
+  --h-line:      #dcdcdc;   /* the hair: rules and grid lines, never text */
+  --h-line-soft: #e9e9e9;
 
   /* The spot ink: one per page (§3). --h-spot is the fill and marks (white text
    * on it at 4.5:1 or better); --h-spot-ink is the spot set as text (4.5:1 or
@@ -38,13 +38,21 @@
   --h-ink-on-accent: #ffffff;
 
   /* The magazine voice (§4): containers only (masthead, prediction panel, pull
-   * quote, stat box, teaser). Yellow is a fill only; on paper it is 1.36:1. */
-  --h-mag-yellow: #f2d22e;
-  --h-mag-red:    #ff4b4b;   /* display figures on ink, 5.27:1 */
+   * quote, stat box, teaser). Yellow is a fill only; on white it is 1.52:1.
+   * Both are the wordmark's colours (§4): the 198x suffix yellow and Code's
+   * display red, so a page carries one yellow and one bright red. */
+  --h-mag-yellow: #ffcb05;
+  --h-mag-red:    #ff4438;   /* display figures on ink, 5.29:1 */
 
-  --h-shell:     rgb(27 26 23 / 0.035);
-  --h-wash:      rgb(27 26 23 / 0.05);
-  --h-wash-2:    rgb(27 26 23 / 0.08);
+  /* The masthead (§7): a black band, not a dark theme. Its ink is the page ink;
+   * its text is a soft white, 16.16:1. The top edge is the suffix yellow. */
+  --h-mast:     var(--h-ink);
+  --h-mast-ink: #f4f2ec;
+  --h-edge:     var(--h-mag-yellow);
+
+  --h-shell:     rgb(22 22 22 / 0.035);
+  --h-wash:      rgb(22 22 22 / 0.05);
+  --h-wash-2:    rgb(22 22 22 / 0.08);
   --h-highlight: rgb(255 255 255 / 0.9);
   --h-mark: color-mix(in srgb, var(--h-spot-ink) 12%, transparent);
 
@@ -53,10 +61,10 @@
   --h-code-bg: #242019;
   --h-code-ink: #efe7d6;
 
-  /* Derivation surface (§3a): every ink is derived against paper. Paper is the
-   * darkest light surface text meets (the panel is lighter), so an ink that
-   * clears 4.5:1 on paper clears it on every light surface in the kit. */
-  --h-derive-on-light: var(--h-page);
+  /* Derivation surface (§3a): every ink is derived against the darkest light
+   * surface text meets. Since the page went white that is the panel, not the
+   * page, so an ink that clears 4.5:1 on it clears it on every light surface. */
+  --h-derive-on-light: var(--h-ground);
 
   /* Horizontal inset for shared components. A host with its own content
    * grid overrides this so the nav and footer line up with the page body

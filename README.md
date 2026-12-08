@@ -13,7 +13,7 @@ nothing, and the style inside it is called `House198x` either way.
 
 | | |
 |---|---|
-| `tokens.css` | Paper palette (light only), the spot ink, the magazine tokens, the type roster, the ten project colours |
+| `tokens.css` | Page palette (white, light only), the masthead tokens, the spot ink, the magazine tokens, the type roster, the ten project colours |
 | `components/Plate.astro` | The family wordmark — `[ ASM \| 198x ]` |
 | `components/SiteNav.astro` | Top-level navigation |
 | `components/FamilyStrip.astro` | The footer family strip |

@@ -1,8 +1,9 @@
 [
-  { "fg": "--h-ink",        "bg": "--h-page",   "min": 4.5, "note": "headings on paper" },
-  { "fg": "--h-ink-body",   "bg": "--h-page",   "min": 4.5, "note": "body text on paper" },
-  { "fg": "--h-ink-muted",  "bg": "--h-page",   "min": 4.5, "note": "captions on paper" },
+  { "fg": "--h-ink",        "bg": "--h-page",   "min": 4.5, "note": "headings on the page" },
+  { "fg": "--h-ink-body",   "bg": "--h-page",   "min": 4.5, "note": "body text on the page" },
+  { "fg": "--h-ink-muted",  "bg": "--h-page",   "min": 4.5, "note": "captions on the page" },
   { "fg": "--h-ink-muted",  "bg": "--h-ground", "min": 4.5, "note": "captions on a panel" },
+  { "fg": "--h-ink-body",   "bg": "--h-ground", "min": 4.5, "note": "body text on a panel" },
   { "fg": "--h-spot-ink",   "bg": "--h-page",   "min": 4.5, "note": "default spot as text" },
   { "fg": "#ffffff",        "bg": "--h-spot",   "min": 4.5, "note": "text on the default spot fill" },
   { "fg": "--h-project-code",   "bg": "--h-page", "min": 4.5, "note": "Code198x spot ink" },
@@ -19,6 +20,9 @@
   { "fg": "--h-mag-yellow", "bg": "--h-ink",        "min": 4.5, "note": "sticker tags, unit numbers" },
   { "fg": "--h-page",       "bg": "--h-ink",        "min": 4.5, "note": "masthead text" },
   { "fg": "--h-mag-red",    "bg": "--h-ink",        "min": 4.5, "note": "stat figures" },
+  { "fg": "--h-mast-ink",   "bg": "--h-mast",       "min": 4.5, "note": "masthead navigation" },
+  { "fg": "--h-edge",       "bg": "--h-mast",       "min": 3,   "note": "masthead edge and dither, non-text" },
+  { "fg": "--h-project-code", "bg": "--h-ground",   "min": 4.5, "note": "Code198x spot ink on a panel" },
   { "fg": "--h-syn-str",    "bg": "--h-page",       "min": 4.5, "note": "listing strings" },
   { "fg": "--h-syn-num",    "bg": "--h-page",       "min": 4.5, "note": "listing numbers" },
   { "fg": "--h-code-ink",   "bg": "--h-code-bg",    "min": 4.5, "note": "code on the code surface" }
