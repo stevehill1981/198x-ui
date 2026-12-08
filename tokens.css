@@ -45,7 +45,8 @@
   --h-mag-red:    #ff4438;   /* display figures on ink, 5.29:1 */
 
   /* The masthead (§7): a black band, not a dark theme. Its ink is the page ink;
-   * its text is a soft white, 16.16:1. The top edge is the suffix yellow. */
+   * its text is a soft white, 16.16:1. The top edge is the project's display
+   * colour, set per project below; yellow is the default and stays on Code. */
   --h-mast:     var(--h-ink);
   --h-mast-ink: #f4f2ec;
   --h-edge:     var(--h-mag-yellow);
@@ -104,6 +105,20 @@
   --h-project-format: #007465;
   --h-project-studio: #482aff;
 
+  /* Each project's display colour: its wordmark prefix on black (§2). It fills
+   * the masthead's top edge and dither on that project's site (§7) and is not
+   * a page-text, link or button colour. Code has none here: its masthead keeps
+   * the yellow edge, because its pages already change colour by machine. */
+  --h-display-emu:     #12b8ef;
+  --h-display-asm:     #35ce78;
+  --h-display-cat:     #b87dff;
+  --h-display-build:   #ffa349;
+  --h-display-debug:   #ff69a1;
+  --h-display-isa:     #40cbc7;
+  --h-display-play:    #ccd64d;
+  --h-display-format:  #5ad1a8;
+  --h-display-studio:  #8890ff;
+
   /* Type. Three faces, three jobs; all cover Latin, Greek and Cyrillic. */
   --h-font-ui:   "Nebula Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --h-font-read: var(--h-font-ui);   /* reading is Nebula Sans now; the name stays for v0 components */
@@ -159,17 +174,18 @@
 }
 
 /* A project's own pages (§3): its colour is the spot ink. Every project colour
- * measures 5.14:1 or better on paper, so the raw value serves as both. */
+ * measures 5.14:1 or better on paper, so the raw value serves as both. The
+ * masthead's top edge takes the project's display colour, except on Code. */
 :root[data-project="code"]  { --h-spot: var(--h-project-code); --h-spot-ink: var(--h-project-code); }
-:root[data-project="emu"]   { --h-spot: var(--h-project-emu); --h-spot-ink: var(--h-project-emu); }
-:root[data-project="asm"]   { --h-spot: var(--h-project-asm); --h-spot-ink: var(--h-project-asm); }
-:root[data-project="cat"]   { --h-spot: var(--h-project-cat); --h-spot-ink: var(--h-project-cat); }
-:root[data-project="build"] { --h-spot: var(--h-project-build); --h-spot-ink: var(--h-project-build); }
-:root[data-project="debug"] { --h-spot: var(--h-project-debug); --h-spot-ink: var(--h-project-debug); }
-:root[data-project="isa"]   { --h-spot: var(--h-project-isa); --h-spot-ink: var(--h-project-isa); }
-:root[data-project="play"]  { --h-spot: var(--h-project-play); --h-spot-ink: var(--h-project-play); }
-:root[data-project="format"] { --h-spot: var(--h-project-format); --h-spot-ink: var(--h-project-format); }
-:root[data-project="studio"]  { --h-spot: var(--h-project-studio); --h-spot-ink: var(--h-project-studio); }
+:root[data-project="emu"]   { --h-spot: var(--h-project-emu); --h-spot-ink: var(--h-project-emu); --h-edge: var(--h-display-emu); }
+:root[data-project="asm"]   { --h-spot: var(--h-project-asm); --h-spot-ink: var(--h-project-asm); --h-edge: var(--h-display-asm); }
+:root[data-project="cat"]   { --h-spot: var(--h-project-cat); --h-spot-ink: var(--h-project-cat); --h-edge: var(--h-display-cat); }
+:root[data-project="build"] { --h-spot: var(--h-project-build); --h-spot-ink: var(--h-project-build); --h-edge: var(--h-display-build); }
+:root[data-project="debug"] { --h-spot: var(--h-project-debug); --h-spot-ink: var(--h-project-debug); --h-edge: var(--h-display-debug); }
+:root[data-project="isa"]   { --h-spot: var(--h-project-isa); --h-spot-ink: var(--h-project-isa); --h-edge: var(--h-display-isa); }
+:root[data-project="play"]  { --h-spot: var(--h-project-play); --h-spot-ink: var(--h-project-play); --h-edge: var(--h-display-play); }
+:root[data-project="format"] { --h-spot: var(--h-project-format); --h-spot-ink: var(--h-project-format); --h-edge: var(--h-display-format); }
+:root[data-project="studio"]  { --h-spot: var(--h-project-studio); --h-spot-ink: var(--h-project-studio); --h-edge: var(--h-display-studio); }
 
 /* Motion off where it is not wanted — §6. */
 @media (prefers-reduced-motion: reduce) {
