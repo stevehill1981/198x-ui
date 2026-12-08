@@ -1,4 +1,9 @@
-# The 198x wordmark
+# The 198x plate (legacy)
+
+**The plate is no longer the identity.** The record's §1 replaced it on 2026-10-05
+with the real-font wordmark, which the kit ships as `components/Wordmark.astro` and
+`marks/`, and §7 puts on the black masthead (`components/Masthead.astro`). Use those
+for anything new. This file documents the plate for sites that have not migrated.
 
 **If you are building a page, use the component** — `components/Plate.astro`.
 Everything below is for cases it cannot serve: a raster for a README, an icon,

@@ -1,0 +1,56 @@
+---
+/**
+ * Wordmark in each tone, for every project, and Code's full lockup.
+ */
+import Wordmark from '../../components/Wordmark.astro';
+import Specimen from '../Specimen.astro';
+
+const projects = [
+  'code', 'emu', 'asm', 'cat', 'build', 'debug',
+  'isa', 'play', 'format', 'studio',
+] as const;
+---
+
+<Specimen
+  title="On a light ground, one per project"
+  code={`<Wordmark project="asm" />`}
+  note="The suite's light artwork, unaltered: the prefix in the project's ink and the suffix near-black (§1, §2)."
+>
+  {projects.map((p) => <Wordmark project={p} height={28} />)}
+</Specimen>
+
+<Specimen
+  title="Masthead, one per project"
+  code={`<Wordmark project="asm" tone="masthead" href="/" />`}
+  note="On black the prefix takes its display colour and the suffix is yellow. The masthead tone adds the gloss, drawn inside the artwork, and on hover or keyboard focus each part glows in its own colour (§7). Point at one."
+  block
+>
+  <div style="background: var(--h-mast); padding: 24px; display: flex; flex-wrap: wrap; gap: 28px;">
+    {projects.map((p) => <Wordmark project={p} tone="masthead" href="#" height={28} />)}
+  </div>
+</Specimen>
+
+<Specimen
+  title="Code's full lockup"
+  code={`<Wordmark project="code" full tone="masthead" href="/" height={34} />`}
+  note="The full name is a legitimate lockup (§1a). The accessible name is the full name whichever artwork shows."
+  block
+>
+  <div style="background: var(--h-mast); padding: 24px;">
+    <Wordmark project="code" full tone="masthead" href="#" height={34} />
+  </div>
+  <div style="padding: 24px;">
+    <Wordmark project="code" full height={34} />
+  </div>
+</Specimen>
+
+<Specimen
+  title="On black, plain"
+  code={`<Wordmark project="play" tone="on-black" />`}
+  note="The same artwork without gloss or glow, for dark surfaces that are not the masthead: a social card, a screen bezel. Gloss and glow belong to the masthead only (§7)."
+  block
+>
+  <div style="background: var(--h-mast); padding: 24px;">
+    <Wordmark project="play" tone="on-black" height={28} />
+  </div>
+</Specimen>

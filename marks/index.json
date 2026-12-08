@@ -1,0 +1,46 @@
+{
+  "code": {
+    "width": 506.09,
+    "height": 72.0
+  },
+  "emu": {
+    "width": 458.61,
+    "height": 72.0
+  },
+  "asm": {
+    "width": 460.7,
+    "height": 72.0
+  },
+  "cat": {
+    "width": 429.6,
+    "height": 72.0
+  },
+  "build": {
+    "width": 534.16,
+    "height": 72.0
+  },
+  "debug": {
+    "width": 576.73,
+    "height": 72.0
+  },
+  "isa": {
+    "width": 399.97,
+    "height": 72.0
+  },
+  "play": {
+    "width": 489.6,
+    "height": 72.0
+  },
+  "format": {
+    "width": 661.88,
+    "height": 72.0
+  },
+  "studio": {
+    "width": 610.85,
+    "height": 72.0
+  },
+  "code-full": {
+    "width": 601.0,
+    "height": 60.0
+  }
+}

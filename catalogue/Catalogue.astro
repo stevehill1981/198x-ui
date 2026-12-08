@@ -29,6 +29,8 @@
 import { catalogueEntries } from './entries';
 import { code198xSamples, type CatalogueSamples } from './samples';
 import PlateEntry from './entries/Plate.astro';
+import WordmarkEntry from './entries/Wordmark.astro';
+import MastheadEntry from './entries/Masthead.astro';
 import SiteNavEntry from './entries/SiteNav.astro';
 import FamilyStripEntry from './entries/FamilyStrip.astro';
 import ScreenEntry from './entries/Screen.astro';
@@ -57,6 +59,8 @@ const { base, entry, samples = code198xSamples } = Astro.props;
 const root = base.replace(/\/$/, '');
 
 const components: Record<string, any> = {
+  wordmark: WordmarkEntry,
+  masthead: MastheadEntry,
   plate: PlateEntry,
   'site-nav': SiteNavEntry,
   'family-strip': FamilyStripEntry,

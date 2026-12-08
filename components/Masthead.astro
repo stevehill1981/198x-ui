@@ -1,0 +1,69 @@
+---
+/**
+ * The masthead: the black band every family site opens with.
+ *
+ * Governed by 198x/decisions/family-visual-identity.md §7:
+ *
+ * - A full-width band in ink, with a 12px edge in the suffix yellow across its
+ *   top on every page. It is a masthead, not a dark theme: nothing below it is
+ *   dark. A breadcrumb bar placed after it joins it as one band.
+ * - Two textures belong here and nowhere else: a grid of 8px cells at no more
+ *   than 6% white, and one row of checkerboard dither where the yellow meets
+ *   the black. Both are the family's, not any one machine's.
+ * - A 4px bar in the page's spot ink runs along its bottom. On a machine's own
+ *   pages that is the machine's ink. The yellow top edge does not change.
+ *
+ * The band sets the page tokens it needs for its own contents (ink, muted ink,
+ * lines, washes), so a nav, search field or menu placed inside reads correctly
+ * without knowing it is on black. It knows nothing about what a site puts in it.
+ */
+interface Props {
+  /** The landmark: a site's one masthead is a `header`. */
+  as?: 'header' | 'div';
+  class?: string;
+}
+
+const { as: Tag = 'header', class: className, ...rest } = Astro.props;
+---
+
+<Tag class:list={['h-masthead', className]} {...rest}>
+  <slot />
+</Tag>
+
+<style>
+@layer kit-components {
+  .h-masthead {
+    /* What its contents see. The spot is read before the page tokens change. */
+    --h-masthead-bar: var(--h-spot);
+    --h-page: var(--h-mast);
+    --h-ground: color-mix(in srgb, var(--h-mast) 92%, #ffffff);
+    --h-ink: var(--h-mast-ink);
+    --h-ink-body: var(--h-mast-ink);
+    --h-ink-muted: color-mix(in srgb, var(--h-mast-ink) 72%, var(--h-mast));
+    --h-line: color-mix(in srgb, var(--h-mast-ink) 20%, var(--h-mast));
+    --h-line-soft: color-mix(in srgb, var(--h-mast-ink) 12%, var(--h-mast));
+    --h-wash: rgb(255 255 255 / 0.06);
+    --h-wash-2: rgb(255 255 255 / 0.12);
+
+    position: relative;
+    color: var(--h-mast-ink);
+    border-top: 12px solid var(--h-edge);
+    border-bottom: 4px solid var(--h-masthead-bar);
+    background-color: var(--h-mast);
+    background-image:
+      linear-gradient(rgb(255 255 255 / 0.055) 1px, transparent 1px),
+      linear-gradient(to right, rgb(255 255 255 / 0.055) 1px, transparent 1px);
+    background-size: 8px 8px;
+  }
+
+  /* The dither row: one cell of checkerboard under the yellow edge. */
+  .h-masthead::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 8px;
+    pointer-events: none;
+    background: conic-gradient(var(--h-edge) 25%, transparent 0 50%, var(--h-edge) 0 75%, transparent 0) 0 0 / 4px 4px;
+  }
+}
+</style>

@@ -11,7 +11,9 @@ export interface CatalogueEntry {
 }
 
 export const catalogueEntries: CatalogueEntry[] = [
-  { slug: 'plate', title: 'Plate' },
+  { slug: 'wordmark', title: 'Wordmark' },
+  { slug: 'masthead', title: 'Masthead' },
+  { slug: 'plate', title: 'Plate (legacy)' },
   { slug: 'site-nav', title: 'SiteNav' },
   { slug: 'family-strip', title: 'FamilyStrip' },
   { slug: 'screen', title: 'Screen' },

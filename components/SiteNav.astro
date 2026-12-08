@@ -6,7 +6,9 @@
  * arrive as props. A shared nav that knows the routes is a shared nav that has
  * to be edited to add a page to one site.
  */
+import Masthead from './Masthead.astro';
 import Plate from './Plate.astro';
+import Wordmark from './Wordmark.astro';
 
 interface NavItem {
   label: string;
@@ -30,15 +32,24 @@ interface Props {
    */
   version?: string;
   homeHref?: string;
+  /**
+   * `masthead` is the current identity (record §7): the black band with the
+   * project's wordmark, and it needs `project`. `plate` is the legacy look,
+   * kept for sites that have not migrated.
+   */
+  look?: 'masthead' | 'plate';
 }
 
-const { prefix, project, items, version, homeHref = '/' } = Astro.props;
+const { prefix, project, items, version, homeHref = '/', look = 'plate' } = Astro.props;
+if (look === 'masthead' && !project) {
+  throw new Error('SiteNav: the masthead look needs a project, to choose its wordmark.');
+}
 const shown = version ? (/^\d/.test(version) ? `v${version}` : version) : null;
 ---
 
-<header class="h-nav">
-  <Plate prefix={prefix} project={project} href={homeHref} />
-
+{look === 'masthead' && project ? (
+  <Masthead class="h-nav h-nav-masthead">
+    <Wordmark project={project} tone="masthead" href={homeHref} />
   <nav class="h-nav-items" aria-label="Primary">
     {items.map((item) => (
       <a href={item.href} class:list={['h-nav-link', { current: item.current }]}
@@ -46,7 +57,19 @@ const shown = version ? (/^\d/.test(version) ? `v${version}` : version) : null;
     ))}
     {shown && <span class="h-nav-version">{shown}</span>}
   </nav>
-</header>
+  </Masthead>
+) : (
+  <header class="h-nav">
+    <Plate prefix={prefix} project={project} href={homeHref} />
+  <nav class="h-nav-items" aria-label="Primary">
+    {items.map((item) => (
+      <a href={item.href} class:list={['h-nav-link', { current: item.current }]}
+         aria-current={item.current ? 'page' : undefined}>{item.label}</a>
+    ))}
+    {shown && <span class="h-nav-version">{shown}</span>}
+  </nav>
+  </header>
+)}
 
 <style>
 @layer kit-components {
@@ -56,6 +79,9 @@ const shown = version ? (/^\d/.test(version) ? `v${version}` : version) : null;
     justify-content: space-between;
     gap: 1.5rem;
     padding: 0.85rem var(--h-inset);
+  }
+
+  .h-nav:not(.h-nav-masthead) {
     border-bottom: 1px solid var(--h-line);
     background: var(--h-page);
   }
@@ -78,6 +104,12 @@ const shown = version ? (/^\d/.test(version) ? `v${version}` : version) : null;
   .h-nav-link:hover { color: var(--h-accent-ink); text-decoration: underline; }
   .h-nav-link.current { color: var(--h-ink); font-weight: 600; }
   .h-nav-link:focus-visible { outline: 2px solid var(--h-accent); outline-offset: 3px; }
+
+  /* On the masthead the band supplies the ground and the tokens; the nav only
+     drops its own rule and takes a focus ring that shows on black. */
+  .h-nav-masthead { padding-block: 1.4rem; }
+  .h-nav-masthead .h-nav-link:hover { color: var(--h-ink); }
+  .h-nav-masthead .h-nav-link:focus-visible { outline-color: var(--h-edge); }
 
   .h-nav-version {
     font-family: var(--h-font-mono);

@@ -1,0 +1,50 @@
+---
+/**
+ * Masthead on its own and as SiteNav wears it.
+ */
+import Masthead from '../../components/Masthead.astro';
+import SiteNav from '../../components/SiteNav.astro';
+import Wordmark from '../../components/Wordmark.astro';
+import Specimen from '../Specimen.astro';
+
+const items = [
+  { label: 'Docs', href: '#', current: true },
+  { label: 'Reference', href: '#' },
+  { label: 'Source', href: '#' },
+];
+---
+
+<Specimen
+  title="The band"
+  code={`<Masthead><Wordmark project="code" full tone="masthead" href="/" /></Masthead>`}
+  note="Ink, a 12px yellow edge with one row of dither under it, the 8px cell grid, and a 4px bar in the page's spot ink along the bottom (§7). It is a masthead, not a dark theme: the page below stays white."
+  block
+>
+  <Masthead as="div">
+    <div style="padding: 24px;"><Wordmark project="code" full tone="masthead" href="#" height={34} /></div>
+  </Masthead>
+</Specimen>
+
+<Specimen
+  title="On a machine's page"
+  code={`<html style="--h-spot: #c20000">…<Masthead>…</Masthead>`}
+  note="The bottom bar takes the page's spot ink, which on a machine's own pages is that machine's (§3, §7). The yellow edge does not change."
+  block
+>
+  <div style="--h-spot: #6965ea;">
+    <Masthead as="div">
+      <div style="padding: 24px;"><Wordmark project="code" full tone="masthead" href="#" height={34} /></div>
+    </Masthead>
+  </div>
+</Specimen>
+
+<Specimen
+  title="As a site's navigation"
+  code={`<SiteNav look="masthead" prefix="asm" project="asm" items={…} version="0.4.0" />`}
+  note="SiteNav's masthead look: the project's wordmark, the items and the version, on the band. The band re-points the page tokens for its contents, so the nav needs no dark styles of its own."
+  block
+>
+  <div data-project="asm" style="--h-spot: var(--h-project-asm);">
+    <SiteNav look="masthead" prefix="asm" project="asm" items={items} version="0.4.0" homeHref="#" />
+  </div>
+</Specimen>

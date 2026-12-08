@@ -1,0 +1,89 @@
+---
+/**
+ * The family wordmark: a project's real-font mark from the logo suite.
+ *
+ * Governed by 198x/decisions/family-visual-identity.md:
+ *
+ * - §1: the wordmark is the identity. The artwork is the suite's own outlines
+ *   (marks/, built by marks/make.py), never text set in a font here.
+ * - §1a: Code's full name is a legitimate lockup; `full` selects it. The
+ *   accessible name is always the full name, whichever artwork shows.
+ * - §7: on the masthead the wordmark carries a gloss, drawn inside the artwork,
+ *   and on hover and keyboard focus each part glows in its own colour, rising
+ *   fast and fading slowly. The glow is a blurred copy of the same artwork, so
+ *   every part lights in its own colour without this file knowing the colours.
+ *   No other tone takes either effect.
+ */
+import sizes from '../marks/index.json';
+
+type Project =
+  | 'code' | 'emu' | 'asm' | 'cat' | 'build' | 'debug'
+  | 'isa' | 'play' | 'format' | 'studio';
+
+interface Props {
+  project: Project;
+  /** Code only: the full "Code Like It's 198x" lockup. */
+  full?: boolean;
+  /** `masthead` is the on-black artwork with gloss and glow; `on-black` is the
+   *  same artwork plain; `light` is for a white or light ground. */
+  tone?: 'masthead' | 'on-black' | 'light';
+  /** Rendered height in CSS pixels. Every project's artwork shares one cap
+   *  height, so siblings set at one height match; width follows the name. */
+  height?: number;
+  href?: string;
+  /** Accessible name. Defaults to the project's name. */
+  label?: string;
+}
+
+const NAMES: Record<Project, string> = {
+  code: "Code Like It's 198x", emu: 'Emu198x', asm: 'Asm198x', cat: 'Cat198x',
+  build: 'Build198x', debug: 'Debug198x', isa: 'Isa198x', play: 'Play198x',
+  format: 'Format198x', studio: 'Studio198x',
+};
+
+const { project, full = false, tone = 'light', height = 32, href, label = NAMES[project] } = Astro.props;
+if (full && project !== 'code') {
+  throw new Error(`Wordmark: only Code has a full lockup, not "${project}" (record §1a).`);
+}
+
+const files = import.meta.glob<string>('../marks/*.svg', { eager: true, query: '?url', import: 'default' });
+const key = full ? 'code-full' : project;
+const url = (variant: string) => {
+  const found = files[`../marks/${key}-${variant}.svg`];
+  if (!found) throw new Error(`Wordmark: no artwork marks/${key}-${variant}.svg. Run marks/make.py.`);
+  return found;
+};
+const variant = tone === 'masthead' ? 'gloss' : tone;
+const size = (sizes as Record<string, { width: number; height: number }>)[key];
+const width = Math.round((height * size.width) / size.height * 100) / 100;
+const Tag = href ? 'a' : 'span';
+const glow = tone === 'masthead' ? `--h-wordmark-glow: url("${url('on-black')}")` : undefined;
+---
+
+<Tag class:list={['h-wordmark', `h-wordmark-${tone}`]} href={href} style={glow}>
+  <img src={url(variant)} alt={label} width={width} height={height} />
+</Tag>
+
+<style>
+@layer kit-components {
+  .h-wordmark { position: relative; display: inline-block; flex: none; line-height: 0; }
+  .h-wordmark img { position: relative; display: block; max-width: 100%; height: auto; }
+  a.h-wordmark:focus-visible { outline: 2px solid var(--h-edge); outline-offset: 6px; }
+
+  .h-wordmark-masthead::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: var(--h-wordmark-glow) center / 100% 100% no-repeat;
+    filter: blur(7px) saturate(1.4);
+    opacity: 0;
+    transition: opacity 600ms ease-out;
+  }
+  a.h-wordmark-masthead:is(:hover, :focus-visible)::before { opacity: 0.85; transition-duration: 90ms; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .h-wordmark-masthead::before { transition: none; }
+  }
+}
+</style>
