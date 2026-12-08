@@ -16,6 +16,8 @@
  * The band sets the page tokens it needs for its own contents (ink, muted ink,
  * lines, washes), so a nav, search field or menu placed inside reads correctly
  * without knowing it is on black. It knows nothing about what a site puts in it.
+ *
+ * A bar that follows the masthead and joins it takes `class="h-masthead-surface"`.
  */
 interface Props {
   /** The landmark: a site's one masthead is a `header`. */
@@ -49,11 +51,19 @@ const { as: Tag = 'header', class: className, ...rest } = Astro.props;
     color: var(--h-mast-ink);
     border-top: 12px solid var(--h-edge);
     border-bottom: 4px solid var(--h-masthead-bar);
+  }
+
+  /* The surface: ink and the cell grid. A bar that joins the masthead as one
+     band, such as a site's breadcrumb bar, takes the class to wear the same
+     surface (§7). Fixed attachment keeps the grid continuous across the join. */
+  .h-masthead,
+  :global(.h-masthead-surface) {
     background-color: var(--h-mast);
     background-image:
       linear-gradient(rgb(255 255 255 / 0.055) 1px, transparent 1px),
       linear-gradient(to right, rgb(255 255 255 / 0.055) 1px, transparent 1px);
     background-size: 8px 8px;
+    background-attachment: fixed;
   }
 
   /* The dither row: one cell of checkerboard under the yellow edge. */
