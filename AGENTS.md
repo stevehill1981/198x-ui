@@ -53,7 +53,7 @@ node scripts/a11y-sweep.mjs
 
 `a11y-sweep.mjs` runs axe over every built route in **light and dark passes** and exits
 non-zero on anything serious or critical. Half this family's contrast defects
-exist in only one pass, which is why it sweeps both; in v1, both passes must render paper (a reader who prefers dark gets paper until the dark spec). It needs Chromium:
+exist in only one pass, which is why it sweeps both; in v1, both passes must render the light page (a reader who prefers dark gets it until the dark spec). It needs Chromium:
 `npx playwright install chromium` once.
 
 **Reproduce the defect before fixing it.** Point `_198x-ui/` at the pre-fix
@@ -126,7 +126,7 @@ After changing a colour, re-render: `python3 wordmarks/generate.py` (PNGs need
 
 Digested from the record and `README.md`; the record is the authority.
 
-- **Paper only.** The reading sites are light until the dark spec (§4). Every
+- **Light only.** The reading sites are light until the dark spec (§4). Every
   colour token is a single value, so `contrast-pairs.json` can measure it. Do not
   add `light-dark()`, a `data-theme` block or a glow.
 - **One spot ink per page** (§3): machine first, then the project, then none. It

@@ -21,7 +21,7 @@ nothing, and the style inside it is called `House198x` either way.
 | `components/Button.astro` | Primary, secondary and quiet; a link or a button; the arrow in its own cell |
 | `components/Eyebrow.astro` | The small boxed label above a heading, in title case |
 | `components/Shell.astro` | The double bezel: `device` (an object, rounded) or interface (square) |
-| `components/ThemeToggle.astro` | Auto / Light / Dark, with `ThemeBoot.astro` for the document head. Dormant in v1 (paper only until the dark spec; sites should not mount it). |
+| `components/ThemeToggle.astro` | Auto / Light / Dark, with `ThemeBoot.astro` for the document head. Dormant in v1 (light only until the dark spec; sites should not mount it). |
 | `components/Tabs.astro` | Accessible tabs, or a segmented control without panels |
 | `components/Listing.astro` | Program listings: syntax colour, line numbers, keyboard-reachable scrolling |
 | `components/Kbd.astro` | A keycap, or a combination as separate caps |
@@ -261,7 +261,7 @@ shapes, because each one is there to prove one of Screen's rules.
 Each page has one spot ink, which marks figures, kickers and emphasis
 (`198x/decisions/family-visual-identity.md` §3). `tokens.css` exposes it as two
 tokens: `--h-spot` is the fill (white text on it clears 4.5:1) and
-`--h-spot-ink` is the same colour set as text (4.5:1 or better on paper). The
+`--h-spot-ink` is the same colour set as text (4.5:1 or better on the white page). The
 default is ink, so a page with no project and no machine has no colour.
 
 A project's own pages opt in from the HTML, with the same name the plate takes:
@@ -271,8 +271,8 @@ A project's own pages opt in from the HTML, with the same name the plate takes:
 ```
 
 A machine page sets both tokens inline on `<html>`, from the machine's derived
-values. Machine colours are curated, and each ink is derived against the paper
-ground, never written down as a brand value (§3a):
+values. Machine colours are curated, and each ink is derived against the panel,
+the darkest light surface, never written down as a brand value (§3a):
 
 ```astro
 <html lang="en" style="--h-spot: #c00000; --h-spot-ink: #c00000">
@@ -288,8 +288,8 @@ Everything here is the concrete form of
 `198x/decisions/family-visual-identity.md`. **Change the record first, then this
 repo.** In particular:
 
-- **Paper leads; light only until the dark spec.** Every colour token is a single
-  value (§4). A stored or preferred dark theme gets paper. Dark is designed in
+- **White pages; light only until the dark spec.** Every colour token is a single
+  value (§4). A stored or preferred dark theme gets the light page. Dark is designed in
   its own spec; the dark theme and the glow stay on the previous kit version.
 - **One spot ink per page** (§3). Machine first, then the project, then no
   colour. Never a second spot ink, and never a colour for a section, category or
@@ -302,7 +302,7 @@ repo.** In particular:
   spot is the fill. Text on the fill is `--h-ink-on-accent`.
 - **The magazine face is for magazine containers only** (§4): masthead,
   prediction panel, pull quote, stat box, teaser. Never body text, never below
-  20px. `--h-mag-yellow` is a fill only; on paper it is 1.36:1.
+  20px. `--h-mag-yellow` is a fill only; on white it is 1.52:1.
 - **Three faces, three jobs.** Nebula Sans for reading and interface, Fira Sans
   Condensed for the magazine voice, JetBrains Mono for anything the
   machine said. A fourth face is a drift trigger, not a decision.
