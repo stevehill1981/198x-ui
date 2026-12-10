@@ -9,7 +9,7 @@ for anything new. This file documents the plate for sites that have not migrated
 Everything below is for cases it cannot serve: a raster for a README, an icon,
 a social card, a slide, something not built in Astro.
 
-Governed by the umbrella's decision *the family visual identity — a manual, a magazine voice, and one spot ink per page* (private). That record is the
+Governed by the 198x family's decision *the family visual identity — a manual, a magazine voice, and one spot ink per page* (private). That record is the
 authority; this file is how to apply it.
 
 ## The construction

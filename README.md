@@ -259,7 +259,7 @@ shapes, because each one is there to prove one of Screen's rules.
 ## Spot ink
 
 Each page has one spot ink, which marks figures, kickers and emphasis
-(the umbrella's decision *the family visual identity — a manual, a magazine voice, and one spot ink per page* (private) §3). `tokens.css` exposes it as two
+(the 198x family's decision *the family visual identity — a manual, a magazine voice, and one spot ink per page* (private) §3). `tokens.css` exposes it as two
 tokens: `--h-spot` is the fill (white text on it clears 4.5:1) and
 `--h-spot-ink` is the same colour set as text (4.5:1 or better on the white page). The
 default is ink, so a page with no project and no machine has no colour.
@@ -285,7 +285,7 @@ and the project colour appears only where no machine is the subject. The
 ## Governance
 
 Everything here is the concrete form of
-the umbrella's decision *the family visual identity — a manual, a magazine voice, and one spot ink per page* (private). **Change the record first, then this
+the 198x family's decision *the family visual identity — a manual, a magazine voice, and one spot ink per page* (private). **Change the record first, then this
 repo.** In particular:
 
 - **White pages; light only until the dark spec.** Every colour token is a single
@@ -331,7 +331,7 @@ here as the colour a reader will see, and never write a derived value down.
 ## Licence
 
 MIT — see [`LICENSE`](LICENSE). That is the content side of
-the umbrella's decision *CC BY for prose, MIT for code samples, GPL-2.0-or-later for code* (private): this is a presentation kit
+the 198x family's decision *CC BY for prose, MIT for code samples, GPL-2.0-or-later for code* (private): this is a presentation kit
 for the family's own sites, not a shipped tool, and nothing in it derives from a
 GPL source.
 
@@ -344,5 +344,5 @@ badge something unaffiliated.
 The capture PNGs in `components/loading-captures/` are screenshots of the
 machines, made in Emu198x, not code of ours, and MIT does not cover them. They
 stand where the lesson screenshots on the family sites stand: output, not ROMs
-(the umbrella's decision *System-ROM sourcing — C64 + Amiga bring-your-own, Spectrum shipped, NES needs none* (private)). No ROM, character set or font is in
+(the 198x family's decision *System-ROM sourcing — C64 + Amiga bring-your-own, Spectrum shipped, NES needs none* (private)). No ROM, character set or font is in
 this repo.
