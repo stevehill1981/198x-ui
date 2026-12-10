@@ -1,13 +1,13 @@
 /**
  * What each machine showed while it was busy loading, as data for Loading.astro.
  *
- * Governed by the umbrella's decision *the family visual identity — a manual, a magazine voice, and one spot ink per page* (private), §7: "A loading state
+ * Governed by the 198x family's decision *the family visual identity — a manual, a magazine voice, and one spot ink per page* (private), §7: "A loading state
  * shows what that machine showed while it was busy, quoted from a source, never
  * borrowed from another machine." So every value here sits next to the source
  * it was taken from, and a machine with no entry has no look: Loading refuses
  * to build rather than lend it another machine's.
  *
- * The `sources` entries cite text extracts held in the family umbrella's private
+ * The `sources` entries cite text extracts held in the 198x family's private
  * reference library, by file and line number; the extracts are unpublished, and
  * the published works they come from are named in the comments below. "LOH" is
  * Logan and O'Hara, *The Complete Spectrum ROM Disassembly*. The research that gathered them, with the
@@ -33,7 +33,7 @@
  *
  * The capture PNGs are screenshots of the machines, not code of ours, and the
  * MIT grant in LICENSE does not cover them. They are output, as the lesson
- * screenshots on the family sites are (the umbrella's decision *System-ROM sourcing — C64 + Amiga bring-your-own,
+ * screenshots on the family sites are (the 198x family's decision *System-ROM sourcing — C64 + Amiga bring-your-own,
  * Spectrum shipped, NES needs none*, private):
  * no ROM, character set or font is embedded here or drawn from.
  */

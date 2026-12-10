@@ -4,10 +4,10 @@ Shared design tokens and Astro components for the 198x family sites. Human
 documentation is [`README.md`](README.md) and [`WORDMARK.md`](WORDMARK.md);
 this file is the operational context for working *on* the kit.
 
-This repo sits beside the family umbrella rather than inside it — it is
+This repo sits beside the 198x family's private coordination repository rather than inside it — it is
 `stevehill1981/198x-ui`, not a `*198x` org repo, the same posture as
 [`house-style`](https://github.com/stevehill1981/house-style). It is still bound
-by the umbrella's decisions, which are private and not part of this repository.
+by the 198x family's decisions, which are private and not part of this repository.
 
 ## The one thing to understand first
 
@@ -93,14 +93,14 @@ says what that means for a site without layers.
 ## Governance — the record comes first
 
 Everything here is the concrete form of the
-umbrella's decision *the family visual identity — a manual, a magazine voice, and one spot ink per page* (private). **Change the record
+198x family's decision *the family visual identity — a manual, a magazine voice, and one spot ink per page* (private). **Change the record
 first, then this repo.**
 
 The rule has been kept: on 2026-08-27 the palette moved to `L 0.50` and grew to
 eleven colours in the record at 15:53 and 16:33, and in this repo at 15:53 and
 16:34 — record first, kit within the minute, both times.
 
-Verify a claim *about* the record against the record itself, on the umbrella's
+Verify a claim *about* the record against the record itself, on that repository's
 `main`.
 
 ### The palette lives in four places
@@ -109,7 +109,7 @@ A project colour has to be changed in all of them together, or they drift:
 
 | Where | What it holds |
 |---|---|
-| §2 of the umbrella's decision *the family visual identity* (private) | **The binding values.** Hex plus `oklch()`. |
+| §2 of the 198x family's decision *the family visual identity* (private) | **The binding values.** Hex plus `oklch()`. |
 | `tokens.css` | `--h-project-*`, and a `[data-project="…"]` rule per project |
 | `wordmarks/generate.py` | `PROJECTS`, for the rendered assets |
 | `WORDMARK.md` | The table humans read |
