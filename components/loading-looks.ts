@@ -1,15 +1,16 @@
 /**
  * What each machine showed while it was busy loading, as data for Loading.astro.
  *
- * Governed by 198x/decisions/family-visual-identity.md §7: "A loading state
+ * Governed by the umbrella's decision *the family visual identity — a manual, a magazine voice, and one spot ink per page* (private), §7: "A loading state
  * shows what that machine showed while it was busy, quoted from a source, never
  * borrowed from another machine." So every value here sits next to the source
  * it was taken from, and a machine with no entry has no look: Loading refuses
  * to build rather than lend it another machine's.
  *
- * Paths are relative to the family umbrella, ~/Projects/198x/. "LOH" is Logan
- * and O'Hara, *The Complete Spectrum ROM Disassembly*. Line numbers are in the
- * text extracts under reference/. The research that gathered them, with the
+ * The `sources` entries cite text extracts held in the family umbrella's private
+ * reference library, by file and line number; the extracts are unpublished, and
+ * the published works they come from are named in the comments below. "LOH" is
+ * Logan and O'Hara, *The Complete Spectrum ROM Disassembly*. The research that gathered them, with the
  * gaps it found, is "Code198x Loading component research, 2026-10-01".
  *
  * To add a machine: find what its stock loader put on screen in a primary
@@ -32,7 +33,8 @@
  *
  * The capture PNGs are screenshots of the machines, not code of ours, and the
  * MIT grant in LICENSE does not cover them. They are output, as the lesson
- * screenshots on the family sites are (198x/decisions/system-rom-sourcing.md):
+ * screenshots on the family sites are (the umbrella's decision *System-ROM sourcing — C64 + Amiga bring-your-own,
+ * Spectrum shipped, NES needs none*, private):
  * no ROM, character set or font is embedded here or drawn from.
  */
 
@@ -128,8 +130,8 @@ export interface NoLoad {
  * Band heights: each colour lasts one pulse. A pilot pulse is 2,168 T-states
  * (LOH:1070), a 0 bit two pulses of 855 and a 1 bit two "exactly twice as
  * long", 1,710 (LOH:1190-1191),
- * and a 48K line is 224 T-states (reference/by-system/sinclair-zx-spectrum/
- * ula-timing-expanded.md:59-60). So 9.68 lines per pilot band, 3.82 per 0-bit
+ * and a 48K line is 224 T-states (Chris Smith, *The ZX Spectrum ULA: How to
+ * design a microcomputer*, ZX Design and Media, chapters 11 and 18). So 9.68 lines per pilot band, 3.82 per 0-bit
  * band, 7.63 per 1-bit band. An Emu198x capture of the 48K ROM loading a TAP,
  * 2026-10-01, measured pilot bands of 9 to 10 lines and data bands of 3 to 4
  * and 7 to 8 (held with the research).
@@ -141,8 +143,8 @@ export interface NoLoad {
  *
  * Drift: the pilot pattern rises because 2 x 2,168 does not divide the
  * 69,888-T frame; it moves 512/224 = 2.29 lines a frame, 114 lines a second
- * at 50 Hz ("red and cyan stripes moving slowly upwards", +2 manual,
- * reference/by-system/sinclair-zx-spectrum/sinclair-zx-spectrum-plus-2-manual.txt:4626-4637).
+ * at 50 Hz ("red and cyan stripes moving slowly upwards", *Sinclair ZX Spectrum
+ * Plus 2 Manual*, the chapter on saving a program).
  * At that rate every point of the border flips red to cyan about twelve times
  * a second across most of the screen, which fails WCAG 2.3.1 (three flashes)
  * and its red-flash rule. So the stripes drift at 15 lines a second: the band
@@ -243,10 +245,9 @@ const spectrum: LoadingLook = {
 
 /* ---- Commodore 64, the KERNAL tape and disk loaders -----------------------
  *
- * Sources: Commodore 64 Programmer's Reference Guide (PRG),
- * reference/by-system/commodore-c64/1983-commodore-64-programmers-reference-guide.txt;
- * Commodore 64 User's Guide (UG), .../1982-commodore-64-users-guide.txt;
- * COMPUTE!'s Mapping the Commodore 64 (MAP), .../compute-s-mapping-the-commodore-64.txt.
+ * Sources: Commodore 64 Programmer's Reference Guide (PRG, Commodore, 1983);
+ * Commodore 64 User's Guide (UG, Commodore, 1982);
+ * COMPUTE!'s Mapping the Commodore 64 (MAP).
  *
  * Tape. The transcript is the PRG's own example (PRG:3012-3014): LOAD "STAR
  * TREK", PRESS PLAY ON TAPE, FOUND STAR TREK, LOADING, READY. "The Commodore
@@ -262,8 +263,7 @@ const spectrum: LoadingLook = {
  *
  * Disk (1541). LOAD "FUN",8, SEARCHING FOR FUN, LOADING, READY. (PRG:3021-3031).
  * The screen is not blanked. The drive's red light is "DRIVE INDICATOR ...
- * ACTIVE" (reference/by-system/commodore-1541/commodore-1541-disk-drive-users-
- * guide-1982-09-commodore.txt:300-315). The source names it red; the hex is a
+ * ACTIVE" (Commodore 1541 Disk Drive User's Guide, Commodore, September 1982). The source names it red; the hex is a
  * rendering choice, not a quoted value.
  *
  * Colours: default border 14, light blue (MAP:8023-8033), which is what a
@@ -346,17 +346,16 @@ const c64Disk: LoadingLook = {
 /* ---- Commodore Amiga 500, Kickstart 1.3 ------------------------------------
  *
  * The colour milestones are named in "Amiga Startup Routine" (Roy Frisque,
- * Amiga Transactor), reference/by-system/commodore-amiga/amiga-startup-routine.docling/
- * amiga-startup-routine.md:29-39 ("DARK GRAY ... LIGHT GRAY ... WHITE"), and in
- * Commodore's A500 service manual (.../a500-service-manual-pn-314981-04-oct-1990-text.txt:1505-1515).
+ * Amiga Transactor; "DARK GRAY ... LIGHT GRAY ... WHITE"), and in
+ * Commodore's A500 Service Manual (part number 314981-04, October 1990).
  * The values are the COLOR00 writes the official 1.3 ROM makes itself, logged
  * under Emu198x on 2026-10-01: $444 at $FC0138, $888 at $FC0260, $FFF at
- * $FCAED4 (reference/by-system/commodore-amiga/amiga-boot-sequence.md:109-124).
+ * $FCAED4 (the project's own measurements, unpublished).
  * With no bitplanes on, COLOR00 is the whole screen, so each step is one field.
  *
  * After white comes the insert-disk screen: a still picture (frames 150 apart
  * are identical under 1.3) of a hand holding a disk, on the same white ground
- * (amiga-boot-sequence.md:604-610). It is Commodore's artwork and is not
+ * (the project's own measurements, unpublished). It is Commodore's artwork and is not
  * reproduced here: Loading holds the white field, which is that screen's
  * ground, rather than drawing an imitation of the picture.
  *
@@ -365,8 +364,9 @@ const c64Disk: LoadingLook = {
  * grey fell between captures, so its 0.8 seconds here is ours.
  *
  * The drive light: "while the disk drive is working, the disk drive light ...
- * is on" (reference/by-system/commodore-amiga/1987-introduction-to-the-amiga-500.txt:990-1004).
- * Its colour, green, is given by a third-party book (1988-amiga-for-beginners.txt:391-394);
+ * is on" (*Introduction to the Amiga 500*, Commodore, 1987).
+ * Its colour, green, is given by a third-party book (*Amiga for Beginners*,
+ * Abacus, 1988);
  * Commodore's own manual names no colour. The hex is ours. It is lit with the
  * white field, when Kickstart turns to the disk.
  */

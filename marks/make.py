@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the kit's wordmark artwork from the family logo suite.
 
-    python3 marks/make.py ~/Projects/198x/docs/plans/2026-10-05-logo-suite/vectors/assets
+    python3 marks/make.py <logo-suite>/vectors/assets
 
 For each project it copies the suite's on-black and light wordmarks unchanged,
 and writes a gloss variant of the on-black one for the masthead (record §7):
