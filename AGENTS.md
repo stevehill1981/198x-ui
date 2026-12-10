@@ -7,7 +7,7 @@ this file is the operational context for working *on* the kit.
 This repo sits beside the family umbrella rather than inside it — it is
 `stevehill1981/198x-ui`, not a `*198x` org repo, the same posture as
 [`house-style`](https://github.com/stevehill1981/house-style). It is still bound
-by the umbrella's decisions, which live in `~/Projects/198x/decisions/`.
+by the umbrella's decisions, which are private and not part of this repository.
 
 ## The one thing to understand first
 
@@ -40,7 +40,7 @@ Build a real consuming site against your working copy. `play198x.github.io` is
 the cheapest — one route, and it carries the family's accessibility gate:
 
 ```bash
-SITE=~/Projects/198x/Play198x/play198x.github.io
+SITE=<path to your play198x.github.io checkout>
 WORK=$(mktemp -d)
 rsync -a --exclude node_modules --exclude dist --exclude _198x-ui --exclude .git "$SITE/" "$WORK/"
 ln -s "$SITE/node_modules" "$WORK/node_modules"
@@ -92,8 +92,8 @@ says what that means for a site without layers.
 
 ## Governance — the record comes first
 
-Everything here is the concrete form of
-`~/Projects/198x/decisions/family-visual-identity.md`. **Change the record
+Everything here is the concrete form of the
+umbrella's decision *the family visual identity — a manual, a magazine voice, and one spot ink per page* (private). **Change the record
 first, then this repo.**
 
 The rule has been kept: on 2026-08-27 the palette moved to `L 0.50` and grew to
@@ -109,7 +109,7 @@ A project colour has to be changed in all of them together, or they drift:
 
 | Where | What it holds |
 |---|---|
-| `decisions/family-visual-identity.md` §2 (umbrella) | **The binding values.** Hex plus `oklch()`. |
+| §2 of the umbrella's decision *the family visual identity* (private) | **The binding values.** Hex plus `oklch()`. |
 | `tokens.css` | `--h-project-*`, and a `[data-project="…"]` rule per project |
 | `wordmarks/generate.py` | `PROJECTS`, for the rendered assets |
 | `WORDMARK.md` | The table humans read |
@@ -215,7 +215,7 @@ When a site works around a kit defect, fix the kit and revert the workaround.
 Current pins drift by design — check them before assuming a site has your change:
 
 ```bash
-grep -rn 'REF:-' ~/Projects/198x/*/*198x.github.io/scripts/fetch-ui.sh
+grep -rn 'REF:-' <your checkouts>/*198x.github.io/scripts/fetch-ui.sh
 ```
 
 ## About `machines.json`
